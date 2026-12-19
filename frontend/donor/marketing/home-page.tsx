@@ -639,7 +639,7 @@ function Hero() {
           <motion.div style={{ opacity: useTransform(smoothProgress, [0, 0.05], [1, 0]) }} className="mb-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-reflection relative">
               <Sparkles className="w-4 h-4 text-violet-300" />
-              <span className="text-sm font-medium text-white/80">The system small businesses actually use to grow</span>
+              <span className="text-sm font-medium text-white/80">No more standing there thinking, what do we post today?</span>
             </div>
           </motion.div>
 
@@ -650,8 +650,8 @@ function Hero() {
             }}
             className="text-3xl md:text-[3rem] lg:text-[4rem] font-bold tracking-tight mb-8 leading-[1.1]"
           >
-            Marketing without a system is expensive. <br />
-            <span className="text-gradient">Aries gives you the system.</span>
+            It’s Monday morning, coffee in hand, and this week’s posts are already waiting for your yes. <br />
+            <span className="text-gradient">Aries plans the week. You approve it.</span>
           </motion.h1>
 
           <motion.p

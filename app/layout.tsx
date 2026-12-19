@@ -22,7 +22,7 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: 'Aries AI - Weekly Social Content Operating System',
-  description: 'A premium, approval-safe social content operating system for small businesses. Plan weekly posts, approve creative, publish safely, and see what worked.',
+  description: 'Monday morning, coffee in hand, and this week’s posts are already waiting for your yes. Aries plans the week for small businesses; you approve the creative, publish safely, and see what worked.',
   icons: {
     icon: [
       { url: ARIES_FAVICON_ICO_PATH, type: 'image/x-icon' },
