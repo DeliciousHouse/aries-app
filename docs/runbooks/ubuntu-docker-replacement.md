@@ -79,13 +79,16 @@ historical, not live status. Also retain these merges or a deliberate descendant
 | #1070 / 37116654519 | 7e7a5ae760939d1068d50138d81cdaa0f35ab949 |
 | #1079 / 37118215971 | f015c476822c9fc1e45db85e26b882e271cc472a |
 
-Select a fresh reviewed master descendant at release. Reuse hosted release.yml:
-workflow_dispatch accepts a branch/tag, NOT a raw commit SHA (GitHub returns
-HTTP422 No ref found for a full-SHA ref). Dispatch the exact-source branch/tag,
-then verify the resulting run headSha equals the intentionally selected full SHA;
-any mismatch refuses candidate adoption. Resolve sha-<full SHA> to registry digest,
-verify OCI full revision and stage by digest through authorized operations.
-Manual preparation does not move latest. Replacement never pulls/builds.
+Select a fresh reviewed `master` descendant at release. First check the
+`release-image` run from the `master` push for the selected full `headSha`. Wait
+if it is still running; reuse a successful publication instead of dispatching.
+If recovery needs a manual dispatch, use a branch ref pointing at the selected
+SHA, not a raw SHA or a `v*` tag. A branch dispatch publishes `sha-<full SHA>`
+without moving `latest`; dispatching a `v*` tag also moves `latest`.
+
+Require a successful run with the exact selected `headSha`. Resolve
+`sha-<full SHA>` to its registry digest, verify the full OCI revision label, and
+stage by digest through authorized operations. Replacement never pulls/builds.
 
 ## Evidence gates
 
