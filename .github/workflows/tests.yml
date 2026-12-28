@@ -294,6 +294,9 @@ jobs:
           echo "Running ${#TEST_FILES[@]} test files"
           npx --no-install tsx --test --test-concurrency=1 "${TEST_FILES[@]}" 2>&1 | tee "${ARTIFACT_DIR}/full-tests.log"
 
+      - name: Release image tag policy (no publication)
+        run: env -i PATH="$PATH" node --test --test-reporter=tap tests/release-latest-ref.test.mjs
+
       - name: Build
         env:
           NODE_ENV: production
