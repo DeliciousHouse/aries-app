@@ -101,9 +101,13 @@ not claims about stronger GitHub enforcement. Recheck settings before merging.
 ## Release cadence and versioning
 
 `VERSION` and `package.json` record the current application version. The image
-workflow in `.github/workflows/release.yml` runs on `v*` tags or manual dispatch,
-publishing Linux amd64 images to `ghcr.io/delicioushouse/aries-app`; semver tags
-produce version/minor tags and `latest`. Manual dispatch produces a SHA tag.
+workflow in `.github/workflows/release.yml` runs on `v*` tags, `master` pushes
+or manual dispatch, publishing Linux amd64 images to
+`ghcr.io/delicioushouse/aries-app`. A `master` push or manual dispatch on a
+branch ref publishes only `sha-<full SHA>` and leaves `latest` unchanged.
+A `v*` tag ref moves `latest` whether pushed or manually dispatched; a semver
+tag such as `v1.2.3` also produces version/minor tags, and dispatch adds
+`sha-<full SHA>`. Image publication does not deploy to production.
 Source is distributed through this public repository; `package.json` is private,
 so this is not an npm package distribution contract.
 
