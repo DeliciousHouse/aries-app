@@ -59,7 +59,7 @@ RUN python3 -m venv /opt/hermes-bootstrap \
   && /opt/hermes-bootstrap/bin/pip install --no-cache-dir "uv==${HERMES_UV_VERSION}" \
   && python3 -m venv /opt/hermes \
   && mkdir -p /opt/hermes-agent-src \
-  && curl -fsSL \
+  && curl -fsSL --retry 6 --retry-delay 20 --retry-all-errors \
     "https://github.com/NousResearch/hermes-agent/archive/${HERMES_AGENT_REF}.tar.gz" \
     -o /tmp/hermes-agent.tar.gz \
   && echo "${HERMES_AGENT_SHA256}  /tmp/hermes-agent.tar.gz" | sha256sum -c - \
