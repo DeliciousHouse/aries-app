@@ -139,13 +139,11 @@ changes. No ready-made approval manifest is committed because the facts are abse
 
 A. Establish launch/storage/settings identity and fresh health/image inventory,
    without changing running services. Missing identity means STOP, not a default.
-B. Reuse `.github/workflows/release.yml` on GitHub-hosted runners for image
-   preparation: dispatch `release.yml --ref <selected full master SHA>` via `gh
-   workflow run`, then verify the run's actual `headSha` matches the selected SHA.
-   Manual metadata tags are `sha-<full SHA>` (not bare `<SHA>`); they do not move
-   `latest`. Resolve the published **registry digest**, verify the image revision
-   label and target architecture/UID compatibility, then stage by digest only.
-   Do not confuse local image ID with registry digest. No new publisher is needed.
+B. For image preparation, first check the `master`-push `release-image` run for
+   the selected full `headSha`. Follow the [current publication procedure](ubuntu-docker-replacement.md#recovery-evidence-and-merge-scope)
+   for branch-ref recovery if needed and for verifying the published registry
+   digest and OCI revision. Verify target architecture/UID compatibility and
+   stage by digest only. Do not confuse local image ID with registry digest.
 C. Prove candidate compatibility in the isolated restored copy, then require all
    six reviewed checkpoints and a passing offline preflight before live changes.
    With authorized scope, establish the verified backup/restore checkpoint and
